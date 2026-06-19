@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madinah Legacy Academy — Learn Quran with a Nabawi Sanad Holder</title>
+<meta name="description" content="1-on-1 online Quran classes with Ustadh Salaar — a Sanad holder certified by Masjid an-Nabawi. Authentic Tajweed, custom curriculum. US, UK, AUS time zones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --green: #1B3A2D;
+  --green-mid: #254D3C;
+  --gold: #C9A84C;
+  --gold-light: #DFC27A;
+  --parchment: #F5F0E8;
+  --parchment-d: #EDE7D9;
+  --white: #FFFFFF;
+  --ink: #1A1A1A;
+  --gray: #555;
+  --gray-light: #888;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --arabic: "Amiri", serif;
+  --ease: cubic-bezier(.25,.46,.45,.94);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); color: var(--ink); background: var(--white); overflow-x: hidden; line-height: 1.6; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* === NAV === */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%; height: 70px;
+  background: rgba(27,58,45,0.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(201,168,76,0.25);
+  transition: height .3s, box-shadow .3s;
+}
+.nav-logo { font-family: var(--serif); font-size: 22px; color: var(--gold); line-height: 1; }
+.nav-logo span { display: block; font-family: var(--sans); font-size: 9px; font-weight: 600; letter-spacing: 4px; color: rgba(255,255,255,0.5); text-transform: uppercase; margin-top: 2px; }
+.nav-links { display: flex; gap: 26px; list-style: none; align-items: center; }
+.nav-links a { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.8); transition: color .2s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-cta { background: var(--gold) !important; color: var(--white) !important; padding: 9px 20px !important; border-radius: 30px; font-weight: 600 !important; transition: background .2s, transform .2s !important; }
+.nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px) !important; }
+.nav-burger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+.nav-burger span { display: block; width: 22px; height: 2px; background: var(--gold); margin: 5px 0; transition: all .3s; }
+
+/* === HERO === */
+.hero {
+  min-height: 100vh; background: var(--green);
+  display: flex; align-items: center;
+  padding: 120px 5% 80px; position: relative; overflow: hidden;
+}
+.hero-deco {
+  position: absolute; top: 50%; right: 3%; transform: translateY(-50%);
+  font-family: var(--arabic); font-size: clamp(140px,18vw,300px);
+  color: rgba(201,168,76,0.06); line-height: 1; pointer-events: none; user-select: none;
+}
+.hero-line { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.hero-content { position: relative; z-index: 1; max-width: 700px; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
+.hero-eyebrow::before { content: ""; display: block; width: 26px; height: 1px; background: var(--gold); }
+.hero h1 { font-family: var(--serif); font-size: clamp(44px,7vw,86px); font-weight: 700; line-height: 0.95; color: var(--white); margin-bottom: 8px; }
+.hero h1 em { font-style: italic; color: var(--gold); }
+.badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; margin-top: 20px; }
+.badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.35); border-radius: 30px; padding: 6px 14px; font-size: 11px; font-weight: 600; color: var(--gold-light); letter-spacing: .5px; }
+.badge i { font-size: 10px; }
+.hero-sub { font-size: clamp(14px,1.8vw,17px); color: rgba(255,255,255,0.72); max-width: 520px; margin: 0 0 36px; line-height: 1.75; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--white); padding: 15px 28px; border-radius: 40px; font-size: 14px; font-weight: 600; letter-spacing: .3px; transition: background .2s, transform .2s, box-shadow .2s; box-shadow: 0 4px 20px rgba(201,168,76,.3); }
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,.4); }
+.btn-wa { background: #25D366 !important; box-shadow: 0 4px 20px rgba(37,211,102,.3) !important; }
+.btn-wa:hover { background: #1ebe5d !important; box-shadow: 0 8px 28px rgba(37,211,102,.4) !important; }
+.btn-ghost { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.75); font-size: 14px; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,.25); padding-bottom: 2px; transition: color .2s, border-color .2s; }
+.btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+.hero-stats { margin-top: 56px; display: flex; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,.1); padding-top: 36px; gap: 0; }
+.hero-stat { flex: 1; min-width: 90px; padding-right: 24px; border-right: 1px solid rgba(255,255,255,.1); margin-right: 24px; }
+.hero-stat:last-child { border-right: none; margin-right: 0; }
+.hero-stat .n { font-family: var(--serif); font-size: 38px; font-weight: 700; color: var(--gold); line-height: 1; }
+.hero-stat .l { font-size: 10px; font-weight: 500; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 4px; }
+
+/* === CRED BAND === */
+.cred-band { background: var(--parchment); padding: 20px 5%; border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); }
+.cred-inner { display: flex; align-items: center; justify-content: center; gap: 32px; flex-wrap: wrap; }
+.cred-item { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 600; color: var(--green); white-space: nowrap; }
+.cred-item i { color: var(--gold); font-size: 15px; }
+
+/* === SANAD BANNER === */
+.sanad-banner { background: linear-gradient(135deg,#0d2218 0%,var(--green) 60%,#0d2218 100%); padding: 56px 5%; text-align: center; border-top: 1px solid rgba(201,168,76,.2); border-bottom: 1px solid rgba(201,168,76,.2); }
+.sanad-banner .ar-big { font-family: var(--arabic); font-size: clamp(26px,4vw,42px); color: var(--gold); margin-bottom: 14px; line-height: 1.5; }
+.sanad-banner h2 { font-family: var(--serif); font-size: clamp(22px,4vw,38px); color: var(--white); margin-bottom: 12px; line-height: 1.1; }
+.sanad-banner p { font-size: 15px; color: rgba(255,255,255,.62); max-width: 600px; margin: 0 auto; line-height: 1.7; }
+.sanad-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.sanad-pill { background: rgba(201,168,76,.12); border: 1px solid rgba(201,168,76,.35); border-radius: 30px; padding: 7px 18px; font-size: 12px; font-weight: 600; color: var(--gold-light); letter-spacing: .4px; }
+
+/* === SECTIONS === */
+section { padding: 88px 5%; }
+.section-label { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.section-label::before { content: ""; display: block; width: 22px; height: 1px; background: var(--gold); }
+.section-label.center { justify-content: center; }
+.section-label.center::before { display: none; }
+.section-title { font-family: var(--serif); font-size: clamp(32px,5vw,56px); font-weight: 700; line-height: 1.05; color: var(--green); }
+.section-title.light { color: var(--white); }
+.section-title em { font-style: italic; color: var(--gold); }
+.section-desc { font-size: 16px; color: var(--gray); max-width: 520px; line-height: 1.7; margin-top: 12px; }
+.section-desc.light { color: rgba(255,255,255,.62); }
+.section-head { margin-bottom: 50px; }
+
+/* === ABOUT === */
+.about-section { background: var(--white); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.about-bio { font-size: 16px; color: var(--gray); line-height: 1.8; margin-bottom: 16px; }
+.about-bio strong { color: var(--green); }
+.highlight-box { background: var(--parchment); border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 20px 0; }
+.highlight-box p { font-size: 14px; color: var(--green); font-weight: 500; line-height: 1.6; }
+.timeline { list-style: none; margin-top: 24px; }
+.timeline li { display: flex; gap: 14px; align-items: flex-start; padding-bottom: 20px; border-left: 2px solid var(--parchment-d); margin-left: 10px; padding-left: 20px; position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -6px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+.tl-yr { font-size: 11px; font-weight: 700; color: var(--gold); white-space: nowrap; min-width: 44px; margin-top: 2px; }
+.tl-text { font-size: 14px; color: var(--gray); line-height: 1.5; }
+.tl-text strong { color: var(--ink); }
+.about-right-card { background: var(--green); border-radius: 18px; padding: 32px; text-align: center; margin-bottom: 18px; }
+.about-right-card .ar { font-family: var(--arabic); font-size: 34px; color: var(--gold); margin-bottom: 10px; line-height: 1.5; }
+.about-right-card .hadith { font-size: 13px; color: rgba(255,255,255,.5); font-style: italic; }
+.why-box { background: var(--parchment); border-radius: 14px; padding: 24px; }
+.why-box .why-title { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.why-item { display: flex; align-items: flex-start; gap: 11px; font-size: 14px; color: var(--gray); padding: 9px 0; border-bottom: 1px solid var(--parchment-d); line-height: 1.5; }
+.why-item:last-child { border-bottom: none; }
+.why-item i { color: var(--gold); margin-top: 2px; flex-shrink: 0; }
+.why-item strong { color: var(--green); }
+
+/* === CERTIFICATES === */
+.certs-section { background: var(--parchment); padding: 70px 0; }
+.certs-head { padding: 0 5%; margin-bottom: 36px; }
+.certs-track-wrap { overflow: hidden; position: relative; padding: 16px 0; }
+.certs-track { display: flex; gap: 20px; transition: transform .5s var(--ease); padding-left: 5%; will-change: transform; }
+.cert-slide { flex-shrink: 0; width: 320px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.1); border: 2px solid rgba(201,168,76,.3); background: var(--white); }
+.cert-slide img { width: 100%; height: auto; display: block; }
+.cert-nav { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 28px; padding: 0 5%; }
+.cert-btn { width: 42px; height: 42px; border-radius: 50%; background: var(--green); color: var(--gold); border: none; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: background .2s, transform .2s; }
+.cert-btn:hover { background: var(--gold); color: var(--white); transform: scale(1.05); }
+.cert-dots { display: flex; gap: 7px; }
+.cert-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(27,58,45,.2); border: none; cursor: pointer; transition: background .2s, transform .2s; padding: 0; }
+.cert-dot.active { background: var(--gold); transform: scale(1.25); }
+
+/* === CURRICULUM === */
+.curriculum-section { background: var(--white); }
+.curr-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+.curr-card { background: var(--parchment); border-radius: 16px; padding: 30px 26px; border-bottom: 3px solid var(--gold); transition: transform .3s, box-shadow .3s; }
+.curr-card:hover { transform: translateY(-5px); box-shadow: 0 16px 36px rgba(0,0,0,.07); }
+.curr-card.dark { background: var(--green); }
+.curr-card .c-icon { width: 50px; height: 50px; background: var(--green); border-radius: 11px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+.curr-card.dark .c-icon { background: rgba(255,255,255,.08); }
+.curr-card .c-icon i { color: var(--gold); font-size: 20px; }
+.curr-card h3 { font-family: var(--serif); font-size: 21px; font-weight: 700; color: var(--green); margin-bottom: 8px; line-height: 1.2; }
+.curr-card.dark h3 { color: var(--gold); }
+.curr-card .c-ar { font-family: var(--arabic); font-size: 20px; color: var(--gold); display: block; margin-bottom: 8px; }
+.curr-card p { font-size: 14px; color: var(--gray); line-height: 1.7; }
+.curr-card.dark p { color: rgba(255,255,255,.68); }
+.curr-steps { list-style: none; margin-top: 14px; }
+.curr-steps li { font-size: 13px; color: var(--gray); padding: 5px 0; border-bottom: 1px solid var(--parchment-d); display: flex; align-items: center; gap: 7px; }
+.curr-card.dark .curr-steps li { color: rgba(255,255,255,.65); border-color: rgba(255,255,255,.08); }
+.curr-steps li::before { content: "\2192"; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+
+/* === TAJWEED === */
+.tajweed-section { background: var(--green); padding: 88px 5%; }
+.tajweed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.tajweed-box { background: rgba(255,255,255,.05); border: 1px solid rgba(201,168,76,.2); border-radius: 18px; padding: 32px; }
+.tajweed-box .ar-sample { font-family: var(--arabic); font-size: clamp(22px,3.5vw,42px); color: var(--gold); line-height: 1.6; margin-bottom: 10px; text-align: center; }
+.tajweed-box .ar-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.38); text-align: center; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; }
+.tajweed-box .diff-box { background: rgba(201,168,76,.08); border: 1px solid rgba(201,168,76,.18); border-radius: 10px; padding: 18px; }
+.tajweed-box .diff-title { font-size: 11px; font-weight: 600; color: var(--gold); margin-bottom: 10px; letter-spacing: 1px; text-transform: uppercase; }
+.tajweed-box .diff-text { font-size: 13px; color: rgba(255,255,255,.6); line-height: 1.75; }
+.tajweed-points { list-style: none; margin-top: 26px; }
+.tajweed-points li { display: flex; align-items: flex-start; gap: 11px; font-size: 15px; color: rgba(255,255,255,.78); padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.07); line-height: 1.5; }
+.tajweed-points li i { color: var(--gold); font-size: 13px; margin-top: 3px; flex-shrink: 0; }
+.tajweed-btn-wrap { margin-top: 20px; text-align: center; }
+
+/* === HOW === */
+.how-section { background: var(--parchment); }
+.how-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; }
+.how-step { background: var(--white); padding: 34px 26px; border-right: 1px solid var(--parchment-d); transition: background .3s; }
+.how-step:last-child { border-right: none; }
+.how-step:hover { background: var(--green); }
+.how-step:hover .step-num { color: rgba(201,168,76,.15); }
+.how-step:hover h3 { color: var(--white); }
+.how-step:hover p { color: rgba(255,255,255,.6); }
+.how-step:hover i { color: var(--gold); }
+.step-num { font-family: var(--serif); font-size: 60px; font-weight: 700; color: var(--parchment-d); line-height: 1; margin-bottom: -12px; transition: color .3s; }
+.how-step i { font-size: 20px; color: var(--gold); margin-bottom: 12px; display: block; transition: color .3s; }
+.how-step h3 { font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--green); margin-bottom: 7px; transition: color .3s; }
+.how-step p { font-size: 13px; color: var(--gray); line-height: 1.6; transition: color .3s; }
+
+/* === TESTIMONIALS === */
+.testimonials-section { background: var(--white); }
+.testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.testi-card { background: var(--parchment); border-radius: 16px; padding: 28px; position: relative; transition: transform .3s, box-shadow .3s; }
+.testi-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0,0,0,.07); }
+.testi-card::before { content: "“"; font-family: var(--serif); font-size: 88px; color: var(--gold); opacity: .15; position: absolute; top: 6px; left: 14px; line-height: 1; pointer-events: none; }
+.testi-stars { color: var(--gold); font-size: 12px; margin-bottom: 10px; }
+.testi-card blockquote { font-size: 14px; color: var(--gray); line-height: 1.75; font-style: italic; position: relative; z-index: 1; margin-bottom: 20px; }
+.reviewer { display: flex; align-items: center; gap: 11px; }
+.rev-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 16px; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+.rev-name { font-size: 13px; font-weight: 600; color: var(--green); }
+.rev-loc { font-size: 11px; color: var(--gray-light); margin-top: 1px; }
+
+/* === PRICING === */
+.pricing-section { background: var(--parchment); }
+.pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; max-width: 980px; margin: 0 auto; }
+.p-card { background: var(--white); border-radius: 18px; padding: 32px 26px; border: 2px solid transparent; position: relative; transition: transform .3s, box-shadow .3s; display: flex; flex-direction: column; }
+.p-card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(0,0,0,.08); }
+.p-card.popular { border-color: var(--gold); background: var(--green); }
+.pop-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--white); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 14px; border-radius: 20px; white-space: nowrap; }
+.p-arabic { font-family: var(--arabic); font-size: 30px; color: var(--gold); margin-bottom: 2px; text-align: center; }
+.p-name { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); text-align: center; margin-bottom: 3px; }
+.p-for { font-size: 11px; color: var(--gray-light); text-align: center; margin-bottom: 16px; }
+.p-card.popular .p-for { color: rgba(255,255,255,.42); }
+.p-price { font-family: var(--serif); font-size: 52px; font-weight: 700; color: var(--green); line-height: 1; text-align: center; }
+.p-card.popular .p-price { color: var(--white); }
+.p-price sup { font-size: 20px; vertical-align: top; margin-top: 11px; display: inline-block; }
+.p-price sub { font-size: 13px; font-family: var(--sans); font-weight: 400; }
+.p-period { font-size: 11px; color: var(--gray-light); text-align: center; margin: 4px 0 14px; }
+.p-card.popular .p-period { color: rgba(255,255,255,.38); }
+.p-sessions { display: flex; justify-content: center; background: var(--parchment); border-radius: 10px; padding: 11px 6px; margin-bottom: 18px; }
+.p-card.popular .p-sessions { background: rgba(255,255,255,.07); }
+.sess-i { text-align: center; flex: 1; }
+.sess-v { font-size: 17px; font-weight: 700; color: var(--green); }
+.p-card.popular .sess-v { color: var(--white); }
+.sess-l { font-size: 9px; color: var(--gray-light); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+.p-card.popular .sess-l { color: rgba(255,255,255,.32); }
+.sess-div { width: 1px; background: rgba(0,0,0,.07); margin: 0 3px; }
+.p-card.popular .sess-div { background: rgba(255,255,255,.1); }
+.p-features { list-style: none; margin-bottom: 22px; flex: 1; }
+.p-features li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--gray); padding: 7px 0; border-bottom: 1px solid var(--parchment-d); line-height: 1.4; }
+.p-card.popular .p-features li { color: rgba(255,255,255,.68); border-color: rgba(255,255,255,.07); }
+.p-features li i { color: var(--gold); font-size: 11px; margin-top: 3px; flex-shrink: 0; }
+.p-cta { display: block; width: 100%; background: var(--gold); color: var(--white); padding: 13px; border-radius: 30px; font-size: 14px; font-weight: 600; text-align: center; border: none; cursor: pointer; margin-top: auto; transition: background .2s, transform .2s; }
+.p-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+.p-card:not(.popular) .p-cta { background: transparent; color: var(--green); border: 2px solid var(--green); }
+.p-card:not(.popular) .p-cta:hover { background: var(--green); color: var(--white); }
+.addons-strip { max-width: 980px; margin: 24px auto 0; background: var(--white); border-radius: 12px; display: flex; overflow: hidden; border: 1px solid var(--parchment-d); }
+.addon-i { flex: 1; padding: 18px 14px; text-align: center; border-right: 1px solid var(--parchment-d); }
+.addon-i:last-child { border-right: none; }
+.addon-t { font-size: 13px; font-weight: 700; color: var(--green); margin-bottom: 3px; }
+.addon-d { font-size: 11px; color: var(--gray-light); }
+.pricing-note { text-align: center; font-size: 12px; color: var(--gray-light); margin-top: 14px; }
+
+/* === FAQ === */
+.faq-section { background: var(--white); }
+.faq-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 52px; max-width: 860px; margin: 0 auto; }
+.faq-item { padding: 20px 0; border-bottom: 1px solid var(--parchment-d); cursor: pointer; }
+.faq-q { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; color: var(--green); line-height: 1.4; }
+.faq-q i { color: var(--gold); font-size: 11px; transition: transform .3s; flex-shrink: 0; }
+.faq-item.open .faq-q i { transform: rotate(90deg); }
+.faq-a { font-size: 13px; color: var(--gray); line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height .4s var(--ease), margin-top .3s; }
+.faq-item.open .faq-a { max-height: 300px; margin-top: 10px; }
+
+/* === CTA === */
+.cta-section { background: var(--green); text-align: center; padding: 88px 5%; position: relative; overflow: hidden; }
+.cta-bg { position: absolute; font-family: var(--arabic); font-size: clamp(180px,28vw,460px); color: rgba(201,168,76,.04); top: 50%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap; pointer-events: none; }
+.cta-inner { position: relative; z-index: 1; }
+.cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+.cta-note { font-size: 12px; color: rgba(255,255,255,.32); margin-top: 16px; }
+
+/* === FOOTER === */
+footer { background: #0d1f16; padding: 52px 5% 26px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,.06); }
+.f-logo { font-family: var(--serif); font-size: 22px; color: var(--gold); }
+.f-logo span { display: block; font-family: var(--sans); font-size: 9px; font-weight: 600; letter-spacing: 4px; color: rgba(255,255,255,.32); text-transform: uppercase; margin-top: 2px; }
+.f-desc { font-size: 13px; color: rgba(255,255,255,.36); line-height: 1.7; margin-top: 12px; max-width: 270px; }
+.f-socials { display: flex; gap: 10px; margin-top: 16px; }
+.f-socials a { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.05); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.42); font-size: 13px; transition: background .2s, color .2s; }
+.f-socials a:hover { background: var(--gold); color: var(--white); }
+.f-col h4 { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.f-col ul { list-style: none; }
+.f-col li { margin-bottom: 8px; }
+.f-col a { font-size: 13px; color: rgba(255,255,255,.38); transition: color .2s; }
+.f-col a:hover { color: var(--gold); }
+.footer-bottom { padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.footer-bottom p { font-size: 11px; color: rgba(255,255,255,.2); }
+
+/* === WHATSAPP FLOAT === */
+.wa-float { position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 25px; box-shadow: 0 4px 18px rgba(37,211,102,.4); z-index: 998; transition: transform .2s, box-shadow .2s; }
+.wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 26px rgba(37,211,102,.55); }
+.wa-tooltip { position: absolute; right: 64px; top: 50%; transform: translateY(-50%); background: var(--ink); color: var(--white); font-size: 11px; font-weight: 500; padding: 5px 11px; border-radius: 6px; white-space: nowrap; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.wa-float:hover .wa-tooltip { opacity: 1; }
+
+/* === ANIMATIONS === */
+.fade-up { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: .12s; }
+.d2 { transition-delay: .22s; }
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  section { padding: 64px 5%; }
+  .nav-links { display: none; }
+  .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 70px; left: 0; right: 0; background: var(--green); padding: 14px 0; border-top: 1px solid rgba(201,168,76,.2); z-index: 998; }
+  .nav-links.open li { padding: 0; }
+  .nav-links.open a { display: block; padding: 12px 5%; font-size: 15px; }
+  .nav-burger { display: block; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .tajweed-grid { grid-template-columns: 1fr; gap: 40px; }
+  .curr-grid { grid-template-columns: 1fr 1fr; }
+  .how-grid { grid-template-columns: 1fr 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 420px; }
+  .p-card.popular { transform: none; }
+  .faq-cols { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .addons-strip { flex-direction: column; }
+  .addon-i { border-right: none; border-bottom: 1px solid var(--parchment-d); }
+  .addon-i:last-child { border-bottom: none; }
+}
+@media (max-width: 600px) {
+  .hero-stats { flex-direction: column; gap: 20px; }
+  .hero-stat { border-right: none; margin-right: 0; padding-right: 0; }
+  .curr-grid { grid-template-columns: 1fr; }
+  .how-grid { grid-template-columns: 1fr; }
+  .cta-btns { flex-direction: column; align-items: center; }
+  .cred-inner { gap: 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">Madinah Legacy<span>Academy</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">Ustadh Salaar</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#curriculum">Curriculum</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Book Free Trial</a></li>
+  </ul>
+  <button class="nav-burger" id="navBurger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-deco">&#x64F;&#x627;&#x64F;</div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Madinah Legacy Academy</div>
+    <h1>Give Your Child<br>the <em>Same Foundation</em><br>I Was Given</h1>
+    <div class="badge-row">
+      <span class="badge"><i class="fa-solid fa-link"></i> Sanad Holder — Masjid an-Nabawi</span>
+      <span class="badge"><i class="fa-solid fa-certificate"></i> Certified Hafiz — 30 Juz</span>
+      <span class="badge"><i class="fa-solid fa-globe"></i> Online · US · UK · AUS</span>
+    </div>
+    <p class="hero-sub">1-on-1 Quran classes with Ustadh Salaar — a Sanad holder certified by Masjid an-Nabawi. Tajweed exactly as the Arabs recite. A custom-designed curriculum built for real results.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/923277992491?text=Assalamu%20Alaikum%2C%20I%20would%20like%20to%20book%20a%20free%20trial%20lesson." target="_blank" class="btn-primary btn-wa">
+        <i class="fa-brands fa-whatsapp"></i> Book Free Trial on WhatsApp
+      </a>
+      <a href="#about" class="btn-ghost">Meet Ustadh Salaar <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="n">30</div><div class="l">Juz Memorised</div></div>
+      <div class="hero-stat"><div class="n">4</div><div class="l">Official Certs</div></div>
+      <div class="hero-stat"><div class="n">Sanad</div><div class="l">Chain of Authority</div></div>
+      <div class="hero-stat"><div class="n">Ages 5+</div><div class="l">Kids &amp; Adults</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CRED BAND -->
+<div class="cred-band">
+  <div class="cred-inner">
+    <div class="cred-item"><i class="fa-solid fa-mosque"></i> Masjid an-Nabawi Certified</div>
+    <div class="cred-item"><i class="fa-solid fa-mosque"></i> Masjid al-Haram Certified</div>
+    <div class="cred-item"><i class="fa-solid fa-link"></i> Sanad &amp; Ijazah Holder</div>
+    <div class="cred-item"><i class="fa-solid fa-star"></i> Graded Excellent (98%)</div>
+    <div class="cred-item"><i class="fa-solid fa-microphone"></i> Arab-Authentic Tajweed</div>
+    <div class="cred-item"><i class="fa-solid fa-lock"></i> Private 1-on-1 Classes</div>
+  </div>
+</div>
+
+<!-- SANAD BANNER -->
+<div class="sanad-banner">
+  <div class="ar-big">&#x633;&#x646;&#x64E;&#x62F; &mdash; &#x625;&#x62C;&#x627;&#x632;&#x629;</div>
+  <h2>A Sanad Holder of Masjid an-Nabawi</h2>
+  <p>A Sanad is an unbroken chain of transmission — Ustadh Salaar's authority to teach the Quran traces back, teacher to teacher, all the way to the Prophet Muhammad &#xFD3F;&#xFD3E;. This is the highest certification a Quran teacher can hold. Your child learns from that chain.</p>
+  <div class="sanad-pills">
+    <span class="sanad-pill">Chain tracing to the Prophet &#xFD3F;&#xFD3E;</span>
+    <span class="sanad-pill">Certified by Masjid an-Nabawi scholars</span>
+    <span class="sanad-pill">4 consecutive official certificates</span>
+    <span class="sanad-pill">Graded Excellent &amp; Very Good</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="fade-up">
+      <div class="section-label">Your Teacher</div>
+      <h2 class="section-title">Ustadh Salaar<br><em></em></h2>
+      <p class="about-bio" style="margin-top:20px;">Born in Pakistan and trained at the sacred circles of <strong>Masjid an-Nabawi in Madinah al-Munawwara</strong>, Ustadh Salaar completed his full memorisation of the Quran and earned four official certificates across four consecutive years.</p>
+      <div class="highlight-box">
+        <p>&#x1F517; He holds a <strong>Sanad (Ijazah)</strong> — an unbroken chain of transmission linking him directly to the Prophet Muhammad &#xFD3F;&#xFD3E; through the teachers of Masjid an-Nabawi. This is the gold standard of Quranic authority.</p>
+      </div>
+      <p class="about-bio">His Tajweed is <strong>exactly how the Arab scholars of Madinah recite</strong> — not approximations. Every Makhraj, every Sifah, every rule taught the way it has been transmitted for 1,400 years.</p>
+      <ul class="timeline">
+        <li><span class="tl-yr">1435H</span><span class="tl-text"><strong>Prophet's Mosque Intensive Hifz</strong> — reviewed all 30 Juz under direct Nabawi supervision. Final 5 Juz Appreciation Certificate issued.</span></li>
+        <li><span class="tl-yr">1436H</span><span class="tl-text"><strong>10 Juz Completion Certificate</strong> — Graded "Very Good", Masjid Ahad, Madinah.</span></li>
+        <li><span class="tl-yr">1437H</span><span class="tl-text"><strong>Preliminary Memorisation (Student Mutun)</strong> — Graded "Excellent" (98%), Masjid an-Nabawi.</span></li>
+        <li><span class="tl-yr">1438H</span><span class="tl-text"><strong>Full 30 Juz Review &amp; Examination</strong> — Official Hafiz Certificate, Masjid al-Haram. Graded "Very Good" (82.22%).</span></li>
+      </ul>
+    </div>
+    <div class="fade-up d1">
+      <div class="about-right-card">
+        <div class="ar">&#x62E;&#x64E;&#x64A;&#x652;&#x631;&#x64F;&#x643;&#x64F;&#x645;&#x652; &#x645;&#x64E;&#x646;&#x652; &#x62A;&#x64E;&#x639;&#x64E;&#x644;&#x64E;&#x651;&#x645;&#x64E; &#x627;&#x644;&#x652;&#x642;&#x64F;&#x631;&#x652;&#x622;&#x646;&#x64E; &#x648;&#x64E;&#x639;&#x64E;&#x644;&#x64E;&#x651;&#x645;&#x64E;&#x647;&#x64F;</div>
+        <div class="hadith">"The best of you are those who learn the Quran and teach it." &mdash; Prophet Muhammad &#xFD3F;&#xFD3E;</div>
+      </div>
+      <div class="why-box">
+        <div class="why-title">Why Families Choose Ustadh Salaar</div>
+        <div class="why-item"><i class="fa-solid fa-check-circle"></i><span><strong>Sanad &amp; Ijazah holder</strong> — rarest qualification a Quran teacher can carry</span></div>
+        <div class="why-item"><i class="fa-solid fa-check-circle"></i><span><strong>Arab-authentic Tajweed</strong> — Makharij and Sifaat exactly as Madinah scholars recite</span></div>
+        <div class="why-item"><i class="fa-solid fa-check-circle"></i><span><strong>Custom curriculum</strong> — designed by Ustadh Salaar for modern families, faster outcomes</span></div>
+        <div class="why-item"><i class="fa-solid fa-check-circle"></i><span><strong>Fluent English</strong> — no language barrier for Western families</span></div>
+        <div class="why-item"><i class="fa-solid fa-check-circle"></i><span><strong>Parent-first communication</strong> — weekly updates so you always know progress</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CURRICULUM -->
+<section class="curriculum-section" id="curriculum">
+  <div class="section-head fade-up" style="text-align:center;">
+    <div class="section-label center">Custom-Designed Curriculum</div>
+    <h2 class="section-title" style="text-align:center;">A System Built for <em>Real Results</em></h2>
+    <p class="section-desc" style="margin:12px auto 0;text-align:center;">Ustadh Salaar designed his own curriculum — not borrowed from elsewhere. Every stage is structured for clarity, retention, and love of the Quran.</p>
+  </div>
+  <div class="curr-grid fade-up">
+    <div class="curr-card">
+      <div class="c-icon"><i class="fa-solid fa-seedling"></i></div>
+      <h3>Al-Noor Starter</h3>
+      <span class="c-ar">&#x627;&#x644;&#x646;&#x648;&#x631;</span>
+      <p>For complete beginners and young children. Builds correct Arabic foundation from letter one, the right way.</p>
+      <ul class="curr-steps">
+        <li>Noorani Qaida — full completion</li>
+        <li>Correct Makhraj from day one</li>
+        <li>Short surahs memorised</li>
+        <li>Monthly PDF progress report</li>
+      </ul>
+    </div>
+    <div class="curr-card dark">
+      <div class="c-icon"><i class="fa-solid fa-star"></i></div>
+      <h3>Tajweed Legacy</h3>
+      <span class="c-ar">&#x641;&#x631;&#x642;&#x627;&#x646;</span>
+      <p>For students who can read. Installs the full Tajweed system exactly as Arab scholars of Madinah recite.</p>
+      <ul class="curr-steps">
+        <li>All Noon, Meem, Madd, Qalqalah rules</li>
+        <li>17 Makharij al-Huroof precisely</li>
+        <li>10 surahs memorised per quarter</li>
+        <li>Quarterly recitation video for parents</li>
+      </ul>
+    </div>
+    <div class="curr-card">
+      <div class="c-icon"><i class="fa-solid fa-mosque"></i></div>
+      <h3>Hifz Al-Haram Elite</h3>
+      <span class="c-ar">&#x62D;&#x631;&#x645;</span>
+      <p>Full Quran memorisation using the Nabawi method: Sabaq, Sabqi, and Manzil — exactly as taught at the Prophet's Mosque.</p>
+      <ul class="curr-steps">
+        <li>Structured Sabaq + Sabqi + Manzil</li>
+        <li>Daily voice note revision to teacher</li>
+        <li>Target: 1 Juz every 8–10 weeks</li>
+        <li>Milestone certs every 5 Juz</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TAJWEED -->
+<section class="tajweed-section" id="tajweed">
+  <div class="tajweed-grid">
+    <div class="fade-up">
+      <div class="section-label">The Madinah Standard</div>
+      <h2 class="section-title light">Tajweed Exactly<br>as the <em>Arabs Recite</em></h2>
+      <p class="section-desc light" style="margin-top:14px;">Most online teachers approximate. Ustadh Salaar was trained by the scholars of Masjid an-Nabawi — and his recitation is the authentic, living tradition of Madinah. Your child will sound exactly like the Arab scholars.</p>
+      <ul class="tajweed-points">
+        <li><i class="fa-solid fa-check"></i> All 17 Makharij (letter articulation points) — precisely as taught in Madinah</li>
+        <li><i class="fa-solid fa-check"></i> Sifaat al-Huroof — characteristics that distinguish every letter</li>
+        <li><i class="fa-solid fa-check"></i> Rules of Noon Sakinah, Meem Sakinah, Madd, Waqf &amp; Ibtida</li>
+        <li><i class="fa-solid fa-check"></i> Qalqalah, Tafkheem &amp; Tarqeeq — heavy and light letters</li>
+        <li><i class="fa-solid fa-check"></i> Live correction every single class — no bad habits allowed to settle</li>
+        <li><i class="fa-solid fa-check"></i> Ijazah chain: the same standard passed down for 1,400 years</li>
+      </ul>
+    </div>
+    <div class="fade-up d1">
+      <div class="tajweed-box">
+        <div class="ar-sample">&#x628;&#x650;&#x633;&#x652;&#x645;&#x650; &#x671;&#x644;&#x644;&#x64E;&#x651;&#x647;&#x650; &#x671;&#x644;&#x631;&#x64E;&#x651;&#x62D;&#x652;&#x645;&#x6C1;&#x650;&#x646;&#x650; &#x671;&#x644;&#x631;&#x64E;&#x651;&#x62D;&#x650;&#x64A;&#x645;&#x650;</div>
+        <div class="ar-label">Madinah Recitation Standard</div>
+        <div class="diff-box">
+          <div class="diff-title">What Makes It Different</div>
+          <div class="diff-text">The Madinah method doesn't just recite — it transmits. Every letter has an exact point of articulation. Every rule has been verified by an unbroken chain of scholars. When your child learns here, they are connected to a tradition that has never been broken.</div>
+        </div>
+        <div class="tajweed-btn-wrap">
+          <a href="https://wa.me/923277992491?text=Assalamu%20Alaikum%2C%20I%20would%20like%20to%20hear%20a%20recitation%20sample%20and%20book%20a%20free%20trial." target="_blank" class="btn-primary" style="display:inline-flex;font-size:13px;padding:12px 22px;">
+            <i class="fa-brands fa-whatsapp"></i> Request a Recitation Sample
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-head fade-up" style="text-align:center;">
+    <div class="section-label center">The Process</div>
+    <h2 class="section-title" style="text-align:center;">From First Message<br>to <em>First Lesson</em></h2>
+  </div>
+  <div class="how-grid fade-up">
+    <div class="how-step">
+      <div class="step-num">01</div>
+      <i class="fa-brands fa-whatsapp"></i>
+      <h3>Send a WhatsApp</h3>
+      <p>Message Ustadh Salaar directly. Tell him about your child's age and current level.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-num">02</div>
+      <i class="fa-solid fa-ear-listen"></i>
+      <h3>Free Assessment</h3>
+      <p>A quick 5-minute listening session to understand your child's level and find the right programme.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-num">03</div>
+      <i class="fa-solid fa-video"></i>
+      <h3>30-Min Free Trial</h3>
+      <p>A complete 1-on-1 trial lesson via Zoom. Your child experiences the teaching. Zero commitment.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-num">04</div>
+      <i class="fa-solid fa-chart-line"></i>
+      <h3>Enrol &amp; Progress</h3>
+      <p>Choose a package, set your schedule, and begin. Weekly updates keep you informed at every step.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="section-head fade-up" style="text-align:center;">
+    <div class="section-label center">From Our Families</div>
+    <h2 class="section-title" style="text-align:center;">What Parents Say</h2>
+  </div>
+  <div class="testi-grid fade-up">
+    <div class="testi-card">
+      <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>Ustadh Salaar's Tajweed correction is unlike anything we've experienced. After 3 months my son's recitation sounds like the Imams in Makkah. We couldn't believe the difference.</blockquote>
+      <div class="reviewer"><div class="rev-avatar">F</div><div><div class="rev-name">Fatima A.</div><div class="rev-loc">London, United Kingdom</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>Knowing he has a Sanad from Masjid an-Nabawi gave us complete confidence. My daughter loves her lessons and asks to do extra sessions on her own. That says everything.</blockquote>
+      <div class="reviewer"><div class="rev-avatar">U</div><div><div class="rev-name">Umm Ibrahim</div><div class="rev-loc">Houston, Texas, USA</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>We're in Sydney — timing always worked perfectly. My son memorised 3 Juz in 6 months with strong revision. The structured system Ustadh Salaar designed is very different from others.</blockquote>
+      <div class="reviewer"><div class="rev-avatar">A</div><div><div class="rev-name">Ahmed K.</div><div class="rev-loc">Sydney, Australia</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="section-head fade-up" style="text-align:center;">
+    <div class="section-label center">Transparent Pricing</div>
+    <h2 class="section-title" style="text-align:center;">Three Packages.<br><em>One Standard of Excellence.</em></h2>
+    <p class="section-desc" style="margin:12px auto 0;text-align:center;">First lesson always free. No contracts. Cancel anytime.</p>
+  </div>
+  <div class="pricing-grid fade-up">
+    <div class="p-card">
+      <div class="p-arabic">&#x646;&#x648;&#x631;</div>
+      <div class="p-name">Al-Noor Starter</div>
+      <div class="p-for">Ages 5&ndash;10 &middot; Beginners &amp; Qaida</div>
+      <div class="p-price"><sup>$</sup>99<sub>/mo</sub></div>
+      <div class="p-period">No contract &middot; Cancel anytime</div>
+      <div class="p-sessions">
+        <div class="sess-i"><div class="sess-v">2&times;</div><div class="sess-l">Per Week</div></div>
+        <div class="sess-div"></div>
+        <div class="sess-i"><div class="sess-v">30 min</div><div class="sess-l">Per Session</div></div>
+        <div class="sess-div"></div>
+        <div class="sess-i"><div class="sess-v">8</div><div class="sess-l">Lessons/mo</div></div>
+      </div>
+      <ul class="p-features">
+        <li><i class="fa-solid fa-check"></i> Full Noorani Qaida completion (6&ndash;9 months)</li>
+        <li><i class="fa-solid fa-check"></i> Correct Arabic letter pronunciation from day 1</li>
+        <li><i class="fa-solid fa-check"></i> Surah Al-Fatiha + 5 short surahs memorised</li>
+        <li><i class="fa-solid fa-check"></i> Weekly WhatsApp parent progress update</li>
+        <li><i class="fa-solid fa-check"></i> Monthly PDF progress report</li>
+        <li><i class="fa-solid fa-check"></i> Qaida completion certificate</li>
+      </ul>
+      <a class="p-cta" href="https://wa.me/923277992491?text=Assalamu%20Alaikum%2C%20I%20am%20interested%20in%20the%20Al-Noor%20Starter%20package." target="_blank">Book Free Trial &rarr;</a>
+    </div>
+    <div class="p-card popular">
+      <div class="pop-badge">&#9733; Most Popular</div>
+      <div class="p-arabic">&#x641;&#x631;&#x642;&#x627;&#x646;</div>
+      <div class="p-name">Tajweed Legacy</div>
+      <div class="p-for">Ages 8&ndash;14 &middot; Can read Arabic</div>
+      <div class="p-price"><sup>$</sup>199<sub>/mo</sub></div>
+      <div class="p-period">No contract &middot; Cancel anytime</div>
+      <div class="p-sessions">
+        <div class="sess-i"><div class="sess-v">3&times;</div><div class="sess-l">Per Week</div></div>
+        <div class="sess-div"></div>
+        <div class="sess-i"><div class="sess-v">45 min</div><div class="sess-l">Per Session</div></div>
+        <div class="sess-div"></div>
+        <div class="sess-i"><div class="sess-v">12</div><div class="sess-l">Lessons/mo</div></div>
+      </div>
+      <ul class="p-features">
+        <li><i class="fa-solid fa-check"></i> Complete Tajweed rules (Noon, Meem, Madd, Qalqalah)</li>
+        <li><i class="fa-solid fa-check"></i> Makharij al-Huroof &mdash; correct letter articulation</li>
+        <li><i class="fa-solid fa-check"></i> 10 surahs memorised per quarter (Juz Amma)</li>
+        <li><i class="fa-solid fa-check"></i> Bi-weekly parent WhatsApp call (10 min)</li>
+        <li><i class="fa-solid fa-check"></i> Monthly graded progress report (PDF)</li>
+        <li><i class="fa-solid fa-check"></i> Quarterly recitation video sent to parents</li>
+      </ul>
+      <a class="p-cta" href="https://wa.me/923277992491?text=Assalamu%20Alaikum%2C%20I%20am%20interested%20in%20the%20Tajweed%20Legacy%20package." target="_blank">Book Free Trial &rarr;</a>
+    </div>
+    <div class="p-card">
+      <div class="p-arabic">&#x62D;&#x631;&#x645;</div>
+      <div class="p-name">Hifz Al-Haram Elite</div>
+      <div class="p-for">Ages 7&ndash;16 &middot; Full Memorisation</div>
+      <div class="p-price"><sup>$</sup>349<sub>/mo</sub></div>
+      <div class="p-period">No contract &middot; Cancel anytime</div>
+      <div class="p-sessions">
+        <div class="sess-i"><div class="sess-v">5&times;</div><div class="sess-l">Per Week</div></div>
+        <div class="sess-div"></div>
+        <div class="sess-i"><div class="sess-v">60 min</div><div class="sess-l">Per Session</div></div>
+        <div class="sess-div"></div>
+        <div class="sess-i"><div class="sess-v">20</div><div class="sess-l">Lessons/mo</div></div>
+      </div>
+      <ul class="p-features">
+        <li><i class="fa-solid fa-check"></i> Structured Hifz: Sabaq + Sabqi + Manzil (Nabawi method)</li>
+        <li><i class="fa-solid fa-check"></i> Daily voice note revision sent to teacher</li>
+        <li><i class="fa-solid fa-check"></i> Target pace: 1 Juz every 8&ndash;10 weeks</li>
+        <li><i class="fa-solid fa-check"></i> Weekly parent WhatsApp report (audio + written)</li>
+        <li><i class="fa-solid fa-check"></i> Milestone certificates every 5 Juz completed</li>
+        <li><i class="fa-solid fa-check"></i> Direct teacher WhatsApp access</li>
+      </ul>
+      <a class="p-cta" href="https://wa.me/923277992491?text=Assalamu%20Alaikum%2C%20I%20am%20interested%20in%20the%20Hifz%20Al-Haram%20Elite%20package." target="_blank">Book Free Trial &rarr;</a>
+    </div>
+  </div>
+  <div class="addons-strip fade-up">
+    <div class="addon-i"><div class="addon-t">Annual Prepay</div><div class="addon-d">Pay 10 months, get 12 free</div></div>
+    <div class="addon-i"><div class="addon-t">Sibling Discount</div><div class="addon-d">20% off any package</div></div>
+    <div class="addon-i"><div class="addon-t">Adult Learner</div><div class="addon-d">$109/month &middot; 2&times;45min/week</div></div>
+    <div class="addon-i"><div class="addon-t">Ramadan Intensive</div><div class="addon-d">$149 one-time &middot; 30 days daily</div></div>
+  </div>
+  <p class="pricing-note">&#x1F4AC; Pricing in USD &middot; GBP &amp; AUD equivalent available on request &middot; All sessions live 1-on-1 via Zoom</p>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="section-head fade-up" style="text-align:center;">
+    <div class="section-label center">Common Questions</div>
+    <h2 class="section-title" style="text-align:center;">FAQs</h2>
+  </div>
+  <div class="faq-cols fade-up">
+    <div class="faq-item"><div class="faq-q">What is a Sanad and why does it matter? <i class="fa-solid fa-chevron-right"></i></div><div class="faq-a">A Sanad is an unbroken chain of transmission from teacher to teacher, all the way back to the Prophet &#xFD3F;&#xFD3E;. Ustadh Salaar's Ijazah means his authority to teach the Quran is verified and unbroken — the highest qualification in Quranic education.</div></div>
+    <div class="faq-item"><div class="faq-q">What age do you accept students? <i class="fa-solid fa-chevron-right"></i></div><div class="faq-a">We welcome students from age 5 and up, including adults. Every programme adapts to the learner's age, level, and pace.</div></div>
+    <div class="faq-item"><div class="faq-q">Is the free trial really free? <i class="fa-solid fa-chevron-right"></i></div><div class="faq-a">Completely free — no card, no commitment. A 30-minute 1-on-1 lesson so you experience the quality before deciding anything.</div></div>
+    <div class="faq-item"><div class="faq-q">What platform are lessons on? <i class="fa-solid fa-chevron-right"></i></div><div class="faq-a">Live classes via Zoom or Google Meet. All you need is a phone, tablet, or computer with internet. We send you the link.</div></div>
+    <div class="faq-item"><div class="faq-q">What if we need to reschedule? <i class="fa-solid fa-chevron-right"></i></div><div class="faq-a">Lessons can be rescheduled with 24 hours notice. Make-up sessions are included in the Tajweed Legacy and Hifz Elite packages.</div></div>
+    <div class="faq-item"><div class="faq-q">Do you teach adults too? <i class="fa-solid fa-chevron-right"></i></div><div class="faq-a">Absolutely. We have adult students working on Hifz revision, Tajweed correction, and fluency. It is never too late.</div></div>
+    <div class="faq-item"><div class="faq-q">How is the curriculum different? <i class="fa-solid fa-chevron-right"></i></div><div class="faq-a">Ustadh Salaar designed his own curriculum based on years studying at Masjid an-Nabawi. It is structured specifically for modern Western families to get faster, stronger outcomes.</div></div>
+    <div class="faq-item"><div class="faq-q">Are classes for girls too? <i class="fa-solid fa-chevron-right"></i></div><div class="faq-a">Yes. Classes are for both boys and girls. For older female students (12+), a mahram may be present on the call.</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-bg">&#x627;&#x642;&#x631;&#x623;</div>
+  <div class="cta-inner">
+    <div class="section-label center">Start Today</div>
+    <h2 class="section-title light" style="font-size:clamp(32px,6vw,64px);margin-bottom:12px;">Your Child Deserves<br>to Learn from <em>the Best</em></h2>
+    <p class="section-desc light" style="margin:0 auto;">Message Ustadh Salaar on WhatsApp right now. A free 30-minute lesson, zero pressure, and a lifetime of benefit for your child.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/923277992491?text=Assalamu%20Alaikum%20Ustadh%20Salaar%2C%20I%20would%20like%20to%20book%20a%20free%20trial%20lesson%20for%20my%20child." target="_blank" class="btn-primary btn-wa" style="font-size:15px;padding:17px 32px;">
+        <i class="fa-brands fa-whatsapp"></i> Book Free Trial on WhatsApp
+      </a>
+      <a href="mailto:madinahlegacyacademy@gmail.com" class="btn-primary" style="font-size:14px;padding:17px 28px;">
+        <i class="fa-regular fa-envelope"></i> madinahlegacyacademy@gmail.com
+      </a>
+    </div>
+    <p class="cta-note">No contract &middot; No commitment &middot; Spots are limited &middot; Available for US, UK &amp; AUS time zones</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-logo">Madinah Legacy<span>Academy</span></div>
+      <p class="f-desc">Authentic Quran education for Muslim families worldwide. Taught by a Sanad-holding Hafiz certified by Masjid an-Nabawi.</p>
+      <div class="f-socials">
+        <a href="https://www.facebook.com/profile.php?id=61590666305826" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://wa.me/923277992491" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="mailto:madinahlegacyacademy@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Programmes</h4>
+      <ul>
+        <li><a href="#curriculum">Al-Noor Starter</a></li>
+        <li><a href="#curriculum">Tajweed Legacy</a></li>
+        <li><a href="#curriculum">Hifz Al-Haram Elite</a></li>
+        <li><a href="#pricing">Adult Learner Plan</a></li>
+        <li><a href="#pricing">Ramadan Intensive</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Academy</h4>
+      <ul>
+        <li><a href="#about">About Ustadh Salaar</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Book Free Trial</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Madinah Legacy Academy. All rights reserved.</p>
+    <p style="font-family:var(--arabic);font-size:16px;color:rgba(255,255,255,.28);">&#x628;&#x627;&#x631;&#x643; &#x627;&#x644;&#x644;&#x647; &#x641;&#x64A;&#x643;&#x645;</p>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/923277992491?text=Assalamu%20Alaikum%20Ustadh%20Salaar%2C%20I%20would%20like%20to%20book%20a%20free%20trial%20lesson." target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+  <span class="wa-tooltip">Book Free Trial</span>
+</a>
+
+<script>
+(function() {
+  // Nav burger
+  var burger = document.getElementById('navBurger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function() {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() { navLinks.classList.remove('open'); });
+  });
+
+  // Nav shrink on scroll
+  window.addEventListener('scroll', function() {
+    var nav = document.getElementById('mainNav');
+    if (window.scrollY > 60) {
+      nav.style.height = '60px';
+      nav.style.boxShadow = '0 2px 18px rgba(0,0,0,0.35)';
+    } else {
+      nav.style.height = '70px';
+      nav.style.boxShadow = 'none';
+    }
+  }, { passive: true });
+
+  // Fade-up on scroll
+  var fadeEls = document.querySelectorAll('.fade-up');
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry, i) {
+      if (entry.isIntersecting) {
+        setTimeout(function() { entry.target.classList.add('visible'); }, i * 90);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  fadeEls.forEach(function(el) { obs.observe(el); });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(function(item) {
+    item.querySelector('.faq-q').addEventListener('click', function() {
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i) { i.classList.remove('open'); });
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // Certificate carousel
+  var track = document.getElementById('certsTrack');
+  var dots = document.querySelectorAll('.cert-dot');
+  var cur = 0;
+  var total = 6;
+
+  function getSlideWidth() {
+    var s = track.querySelector('.cert-slide');
+    if (!s) return 340;
+    return s.offsetWidth + 20;
+  }
+
+  function goTo(idx) {
+    cur = Math.max(0, Math.min(idx, total - 1));
+    track.style.transform = 'translateX(-' + (cur * getSlideWidth()) + 'px)';
+    dots.forEach(function(d, i) {
+      d.classList.toggle('active', i === cur);
+    });
+  }
+
+  document.getElementById('certPrev').addEventListener('click', function() { goTo(cur - 1); });
+  document.getElementById('certNext').addEventListener('click', function() { goTo(cur + 1); });
+  dots.forEach(function(d) {
+    d.addEventListener('click', function() { goTo(parseInt(d.getAttribute('data-i'))); });
+  });
+
+  var autoTimer = setInterval(function() { goTo(cur < total - 1 ? cur + 1 : 0); }, 4000);
+  track.addEventListener('mouseenter', function() { clearInterval(autoTimer); });
+  track.addEventListener('mouseleave', function() {
+    autoTimer = setInterval(function() { goTo(cur < total - 1 ? cur + 1 : 0); }, 4000);
+  });
+
+  // Touch swipe for carousel
+  var touchStartX = null;
+  track.addEventListener('touchstart', function(e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', function(e) {
+    if (touchStartX === null) return;
+    var diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) goTo(diff > 0 ? cur + 1 : cur - 1);
+    touchStartX = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
