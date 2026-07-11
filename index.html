@@ -4,7 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Madinah Legacy Academy — Learn Quran with a Nabawi Sanad Holder</title>
-<meta name="description" content="1-on-1 online Quran classes with Ustadh Salaar — a Sanad holder certified by Masjid an-Nabawi. Authentic Tajweed, custom curriculum. US, UK, AUS time zones.">
+<meta name="description" content="1-on-1 online Quran classes with Ustadh Salaar — a Sanad holder certified by Masjid an-Nabawi. Authentic Tajweed, custom curriculum. US, UK, AUS time zones."/>
+<meta name="geo.position" content="24.4672;39.6111">
+<meta name="geo.region" content="SA">
+<meta name="geo.placename" content="Madinah, Saudi Arabia">
+<link rel="canonical" href="https://madinahlegacyacademy.github.io/">
+<meta property="og:title" content="Madinah Legacy Academy — Learn Quran">
+<meta property="og:description" content="Certified online Quran & Tajweed classes by a Sanad holder.">
+<meta property="og:image" content="https://madinahlegacyacademy.github.io/cert2.jpg">
+<meta property="og:url" content="https://madinahlegacyacademy.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "Madinah Legacy Academy",
+  "url": "https://madinahlegacyacademy.github.io",
+  "logo": "https://madinahlegacyacademy.github.io/logo.png",
+  "description": "One‑on‑one online Quran classes certified by Masjid an‑Nabawi (Sanad holder).",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Madinah",
+    "addressCountry": "SA"
+  },
+  "telephone": "+966‑XXXXXXXX",
+  "sameAs": [
+    "https://facebook.com/profile.php?id=61590666305826"
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -89,7 +117,7 @@ nav {
 /* === CRED BAND === */
 .cred-band { background: var(--parchment); padding: 20px 5%; border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); }
 .cred-inner { display: flex; align-items: center; justify-content: center; gap: 32px; flex-wrap: wrap; }
-.cred-item { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 600; color: var(--green); white-space: nowrap; }
+.cred-item { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 600; color: var(--green); }
 .cred-item i { color: var(--gold); font-size: 15px; }
 
 /* === SANAD BANNER === */
@@ -141,8 +169,18 @@ section { padding: 88px 5%; }
 .certs-head { padding: 0 5%; margin-bottom: 36px; }
 .certs-track-wrap { overflow: hidden; position: relative; padding: 16px 0; }
 .certs-track { display: flex; gap: 20px; transition: transform .5s var(--ease); padding-left: 5%; will-change: transform; }
-.cert-slide { flex-shrink: 0; width: 320px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.1); border: 2px solid rgba(201,168,76,.3); background: var(--white); }
+@media (min-width: 1100px) {
+  .certs-track { justify-content: center; padding-left: 0; }
+  .cert-nav { display: none !important; }
+}
+.cert-slide { flex-shrink: 0; width: 320px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.1); border: 2px solid rgba(201,168,76,.3); background: var(--white); display: flex; flex-direction: column; }
+@media (max-width: 600px) {
+  .cert-slide { width: 85vw; }
+}
 .cert-slide img { width: 100%; height: auto; display: block; }
+.cert-caption { padding: 16px; text-align: center; background: var(--parchment-d); border-top: 1px solid rgba(201,168,76,.2); flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+.cert-caption h3 { font-family: var(--serif); font-size: 18px; color: var(--green); margin-bottom: 4px; font-weight: 700; }
+.cert-caption p { font-size: 12px; color: var(--gray); line-height: 1.4; }
 .cert-nav { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 28px; padding: 0 5%; }
 .cert-btn { width: 42px; height: 42px; border-radius: 50%; background: var(--green); color: var(--gold); border: none; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: background .2s, transform .2s; }
 .cert-btn:hover { background: var(--gold); color: var(--white); transform: scale(1.05); }
@@ -325,7 +363,14 @@ footer { background: #0d1f16; padding: 52px 5% 26px; }
   .curr-grid { grid-template-columns: 1fr; }
   .how-grid { grid-template-columns: 1fr; }
   .cta-btns { flex-direction: column; align-items: center; }
-  .cred-inner { gap: 14px; }
+  .cred-inner { gap: 14px; flex-direction: column; align-items: center; text-align: center; }
+  .sanad-pills { flex-direction: column; align-items: center; }
+  .sanad-pill { text-align: center; }
+  .sanad-trust { padding: 24px 16px !important; margin-left: 4px !important; margin-right: 4px !important; }
+  .sanad-compare { font-size: 12px !important; }
+  .sanad-compare > div { padding: 9px 10px !important; }
+  .guarantee-bar { flex-direction: row; text-align: left; gap: 8px !important; padding: 12px 14px !important; }
+  .guarantee-bar span { font-size: 11.5px !important; }
 }
 </style>
 </head>
@@ -412,10 +457,9 @@ footer { background: #0d1f16; padding: 52px 5% 26px; }
       </div>
       <p class="about-bio">His Tajweed is <strong>exactly how the Arab scholars of Madinah recite</strong> — not approximations. Every Makhraj, every Sifah, every rule taught the way it has been transmitted for 1,400 years.</p>
       <ul class="timeline">
-        <li><span class="tl-yr">1435H</span><span class="tl-text"><strong>Prophet's Mosque Intensive Hifz</strong> — reviewed all 30 Juz under direct Nabawi supervision. Final 5 Juz Appreciation Certificate issued.</span></li>
-        <li><span class="tl-yr">1436H</span><span class="tl-text"><strong>10 Juz Completion Certificate</strong> — Graded "Very Good", Masjid Ahad, Madinah.</span></li>
-        <li><span class="tl-yr">1437H</span><span class="tl-text"><strong>Preliminary Memorisation (Student Mutun)</strong> — Graded "Excellent" (98%), Masjid an-Nabawi.</span></li>
-        <li><span class="tl-yr">1438H</span><span class="tl-text"><strong>Full 30 Juz Review &amp; Examination</strong> — Official Hafiz Certificate, Masjid al-Haram. Graded "Very Good" (82.22%).</span></li>
+        <li><span class="tl-yr" style="text-transform:uppercase;">Hifz</span><span class="tl-text"><strong>Complete Quran Certificate</strong> — From Masjid Al-Haram / Madinah &mdash; Sanad &amp; Attested.</span></li>
+        <li><span class="tl-yr" style="text-transform:uppercase;">Tajweed</span><span class="tl-text"><strong>Complete Tajweed Certificate</strong> — From Masjid Al-Haram / Madinah &mdash; Sanad &amp; Attested.</span></li>
+        <li><span class="tl-yr" style="text-transform:uppercase;">Nazra</span><span class="tl-text"><strong>Complete Nazra Certificate</strong> — From Masjid Al-Haram / Madinah &mdash; Sanad &amp; Attested.</span></li>
       </ul>
     </div>
     <div class="fade-up d1">
@@ -435,6 +479,47 @@ footer { background: #0d1f16; padding: 52px 5% 26px; }
   </div>
 </section>
 
+<!-- CERTIFICATES -->
+<section class="certs-section" id="certificates">
+  <div class="certs-head fade-up">
+    <div class="section-label">Verified Credentials</div>
+    <h2 class="section-title">The Proof of <em>Authenticity</em></h2>
+  </div>
+  <div class="certs-track-wrap fade-up d1">
+    <div class="certs-track" id="certsTrack">
+      <div class="cert-slide">
+        <img src="cert2.jpg" alt="Complete Quran Certificate">
+        <div class="cert-caption">
+          <h3>Complete Quran (Hifz)</h3>
+          <p>From Masjid Al-Haram / Madinah &mdash; Sanad &amp; Attested</p>
+        </div>
+      </div>
+      <div class="cert-slide">
+        <img src="cert4.jpg" alt="Complete Tajweed Certificate">
+        <div class="cert-caption">
+          <h3>Complete Tajweed</h3>
+          <p>From Masjid Al-Haram / Madinah &mdash; Sanad &amp; Attested</p>
+        </div>
+      </div>
+      <div class="cert-slide">
+        <img src="cert1.jpg" alt="Complete Nazra Certificate">
+        <div class="cert-caption">
+          <h3>Complete Nazra</h3>
+          <p>From Masjid Al-Haram / Madinah &mdash; Sanad &amp; Attested</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cert-nav fade-up d2">
+    <button class="cert-btn" id="certPrev"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="cert-dots">
+      <button class="cert-dot active" data-i="0" aria-label="Slide 1"></button>
+      <button class="cert-dot" data-i="1" aria-label="Slide 2"></button>
+      <button class="cert-dot" data-i="2" aria-label="Slide 3"></button>
+    </div>
+    <button class="cert-btn" id="certNext"><i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</section>
 
 <!-- CURRICULUM -->
 <section class="curriculum-section" id="curriculum">
@@ -583,12 +668,41 @@ footer { background: #0d1f16; padding: 52px 5% 26px; }
     <h2 class="section-title" style="text-align:center;">Three Packages.<br><em>One Standard of Excellence.</em></h2>
     <p class="section-desc" style="margin:12px auto 0;text-align:center;">First lesson always free. No contracts. Cancel anytime.</p>
   </div>
+
+  <!-- WHY A SANAD HOLDER SECTION -->
+  <style>
+    @media (max-width: 600px) {
+      .sanad-compare { grid-template-columns: 1fr !important; }
+      .sanad-compare > div:nth-child(even) { border-bottom: none !important; }
+    }
+  </style>
+  <div class="sanad-trust fade-up" style="max-width:820px;margin:0 auto 50px;background:var(--parchment);border-radius:16px;padding:36px 32px;border:1px solid rgba(201,168,76,0.3);">
+    <h3 style="font-family:var(--serif);font-size:clamp(22px,3vw,30px);color:var(--green);text-align:center;margin-bottom:6px;">Why Learn from a <em style="color:var(--gold);">Sanad Holder</em>?</h3>
+    <p style="font-size:14px;color:var(--gray);text-align:center;max-width:600px;margin:0 auto 24px;line-height:1.7;">A <strong>Sanad</strong> is an unbroken chain of transmission going back to the Prophet ﷺ. Fewer than 1% of online Quran teachers hold one. Here's what that means for your child:</p>
+    <div class="sanad-compare" style="display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:12px;overflow:hidden;border:1px solid rgba(201,168,76,0.25);font-size:13px;">
+      <div style="background:var(--green);color:var(--gold);padding:12px 16px;font-weight:700;text-align:center;">Typical Online Tutor</div>
+      <div style="background:var(--gold);color:var(--white);padding:12px 16px;font-weight:700;text-align:center;">Ustadh Salaar (Sanad Holder)</div>
+      <div style="padding:10px 16px;color:var(--gray);border-bottom:1px solid #e8e2d6;">Self‑taught or short course</div>
+      <div style="padding:10px 16px;color:var(--green);font-weight:500;border-bottom:1px solid #e8e2d6;background:rgba(201,168,76,0.06);"><i class="fa-solid fa-circle-check" style="color:var(--gold);margin-right:6px;"></i>Certified by Masjid Al‑Haram, Madinah</div>
+      <div style="padding:10px 16px;color:var(--gray);border-bottom:1px solid #e8e2d6;">Approximate Tajweed rules</div>
+      <div style="padding:10px 16px;color:var(--green);font-weight:500;border-bottom:1px solid #e8e2d6;background:rgba(201,168,76,0.06);"><i class="fa-solid fa-circle-check" style="color:var(--gold);margin-right:6px;"></i>Precise Makharij & Sifaat — Nabawi method</div>
+      <div style="padding:10px 16px;color:var(--gray);border-bottom:1px solid #e8e2d6;">No chain of transmission</div>
+      <div style="padding:10px 16px;color:var(--green);font-weight:500;border-bottom:1px solid #e8e2d6;background:rgba(201,168,76,0.06);"><i class="fa-solid fa-circle-check" style="color:var(--gold);margin-right:6px;"></i>Unbroken Sanad back to the Prophet ﷺ</div>
+      <div style="padding:10px 16px;color:var(--gray);">Generic curriculum</div>
+      <div style="padding:10px 16px;color:var(--green);font-weight:500;background:rgba(201,168,76,0.06);"><i class="fa-solid fa-circle-check" style="color:var(--gold);margin-right:6px;"></i>Custom plan for each student's level</div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;padding:14px 20px;background:var(--green);border-radius:10px;">
+      <i class="fa-solid fa-shield-halved" style="color:var(--gold);font-size:18px;"></i>
+      <span style="color:var(--white);font-size:13px;font-weight:600;">30‑Day Guarantee — If you don't hear improvement in your child's recitation, full refund. No questions asked.</span>
+    </div>
+  </div>
+
   <div class="pricing-grid fade-up">
     <div class="p-card">
       <div class="p-arabic">&#x646;&#x648;&#x631;</div>
       <div class="p-name">Al-Noor Starter</div>
       <div class="p-for">Ages 5&ndash;10 &middot; Beginners &amp; Qaida</div>
-      <div class="p-price"><sup>$</sup>99<sub>/mo</sub></div>
+      <div class="p-price"><sup>$</sup>59<sub>/mo</sub></div>
       <div class="p-period">No contract &middot; Cancel anytime</div>
       <div class="p-sessions">
         <div class="sess-i"><div class="sess-v">2&times;</div><div class="sess-l">Per Week</div></div>
@@ -612,7 +726,7 @@ footer { background: #0d1f16; padding: 52px 5% 26px; }
       <div class="p-arabic">&#x641;&#x631;&#x642;&#x627;&#x646;</div>
       <div class="p-name">Tajweed Legacy</div>
       <div class="p-for">Ages 8&ndash;14 &middot; Can read Arabic</div>
-      <div class="p-price"><sup>$</sup>199<sub>/mo</sub></div>
+      <div class="p-price"><sup>$</sup>99<sub>/mo</sub></div>
       <div class="p-period">No contract &middot; Cancel anytime</div>
       <div class="p-sessions">
         <div class="sess-i"><div class="sess-v">3&times;</div><div class="sess-l">Per Week</div></div>
@@ -635,7 +749,7 @@ footer { background: #0d1f16; padding: 52px 5% 26px; }
       <div class="p-arabic">&#x62D;&#x631;&#x645;</div>
       <div class="p-name">Hifz Al-Haram Elite</div>
       <div class="p-for">Ages 7&ndash;16 &middot; Full Memorisation</div>
-      <div class="p-price"><sup>$</sup>349<sub>/mo</sub></div>
+      <div class="p-price"><sup>$</sup>159<sub>/mo</sub></div>
       <div class="p-period">No contract &middot; Cancel anytime</div>
       <div class="p-sessions">
         <div class="sess-i"><div class="sess-v">5&times;</div><div class="sess-l">Per Week</div></div>
@@ -658,7 +772,7 @@ footer { background: #0d1f16; padding: 52px 5% 26px; }
   <div class="addons-strip fade-up">
     <div class="addon-i"><div class="addon-t">Annual Prepay</div><div class="addon-d">Pay 10 months, get 12 free</div></div>
     <div class="addon-i"><div class="addon-t">Sibling Discount</div><div class="addon-d">20% off any package</div></div>
-    <div class="addon-i"><div class="addon-t">Adult Learner</div><div class="addon-d">$109/month &middot; 2&times;45min/week</div></div>
+    <div class="addon-i"><div class="addon-t">Adult Learner</div><div class="addon-d">$69/month &middot; 2&times;45min/week</div></div>
     <div class="addon-i"><div class="addon-t">Ramadan Intensive</div><div class="addon-d">$149 one-time &middot; 30 days daily</div></div>
   </div>
   <p class="pricing-note">&#x1F4AC; Pricing in USD &middot; GBP &amp; AUD equivalent available on request &middot; All sessions live 1-on-1 via Zoom</p>
@@ -735,7 +849,7 @@ footer { background: #0d1f16; padding: 52px 5% 26px; }
     </div>
   </div>
   <div class="footer-bottom">
-    <p>&copy; 2025 Madinah Legacy Academy. All rights reserved.</p>
+    <p>&copy; 2026 Madinah Legacy Academy. All rights reserved.</p>
     <p style="font-family:var(--arabic);font-size:16px;color:rgba(255,255,255,.28);">&#x628;&#x627;&#x631;&#x643; &#x627;&#x644;&#x644;&#x647; &#x641;&#x64A;&#x643;&#x645;</p>
   </div>
 </footer>
@@ -795,7 +909,7 @@ footer { background: #0d1f16; padding: 52px 5% 26px; }
   var track = document.getElementById('certsTrack');
   var dots = document.querySelectorAll('.cert-dot');
   var cur = 0;
-  var total = 6;
+  var total = 3;
 
   function getSlideWidth() {
     var s = track.querySelector('.cert-slide');
@@ -805,11 +919,16 @@ footer { background: #0d1f16; padding: 52px 5% 26px; }
 
   function goTo(idx) {
     cur = Math.max(0, Math.min(idx, total - 1));
-    track.style.transform = 'translateX(-' + (cur * getSlideWidth()) + 'px)';
+    if (window.innerWidth >= 1100) {
+      track.style.transform = 'translateX(0)';
+    } else {
+      track.style.transform = 'translateX(-' + (cur * getSlideWidth()) + 'px)';
+    }
     dots.forEach(function(d, i) {
       d.classList.toggle('active', i === cur);
     });
   }
+  window.addEventListener('resize', function() { goTo(cur); });
 
   document.getElementById('certPrev').addEventListener('click', function() { goTo(cur - 1); });
   document.getElementById('certNext').addEventListener('click', function() { goTo(cur + 1); });
